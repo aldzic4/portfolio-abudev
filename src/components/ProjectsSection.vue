@@ -162,6 +162,10 @@ import shiftplaneroTemplates from '../assets/images/projects/shift-planero-2.web
 import nabavkoLanding from '../assets/images/projects/nabavko2.webp'
 import nabavkoSteps from '../assets/images/projects/nabavko1.webp'
 import nabavkoCoverage from '../assets/images/projects/nabavko3.webp'
+import kaderfinderLanding from '../assets/images/projects/kaderfinder-landing.webp'
+import kaderfinderLineup from '../assets/images/projects/kaderfinder-lineup.webp'
+import vaktijaWidget from '../assets/images/projects/vaktija-widget.webp'
+import vaktijaPopup from '../assets/images/projects/vaktija-popup.webp'
 
 const { t } = useI18n()
 
@@ -184,6 +188,17 @@ const statusStyles = {
 }
 
 const projects = computed(() => [
+  {
+    name: 'Kaderfinder',
+    status: 'live',
+    gradient: 'bg-gradient-to-br from-sky-600 via-blue-700 to-slate-800',
+    mainImage: kaderfinderLanding,
+    mainImagePosition: 'object-top',
+    thumbs: [{ src: kaderfinderLineup, side: 'right', frame: 'w-32 sm:w-36 h-28 sm:h-32' }],
+    description: t('kaderfinderDescription'),
+    tech: ['Laravel', 'Vue.js', 'Tailwind CSS'],
+    link: 'https://kaderfinder.at',
+  },
   {
     name: 'Umzi',
     status: 'live',
@@ -218,6 +233,16 @@ const projects = computed(() => [
     thumbs: [{ src: caarplansNav, side: 'right', frame: 'w-20 sm:w-24 h-32 sm:h-36' }],
     description: t('caarplansDescription'),
     tech: ['Laravel', 'Inertia.js', 'Vue.js', 'Tailwind CSS', 'MySQL'],
+  },
+  {
+    name: 'Vaktija',
+    status: 'soon',
+    gradient: 'bg-gradient-to-br from-indigo-950 via-indigo-800 to-orange-400',
+    mainImage: vaktijaWidget,
+    mainImagePosition: 'object-left-top',
+    thumbs: [{ src: vaktijaPopup, side: 'left', frame: 'w-28 sm:w-32 h-28 sm:h-32' }],
+    description: t('vaktijaDescription'),
+    tech: ['Chrome Extension', 'Vue.js', 'Laravel', 'Docker'],
   },
   {
     name: 'ShiftPlanero',

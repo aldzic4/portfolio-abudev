@@ -58,6 +58,10 @@ const messages = {
       'ShiftPlanero is a multi-tenant SaaS application for shift planning, time tracking, and hours calculation, built for shift-based businesses such as retail, hospitality, manufacturing, and services.',
     nabavkoDescription:
       'Nabavko is an app for grocery and pharmacy delivery in Bosnia and Herzegovina — built for diaspora users ordering for family back home, from online catalog to doorstep delivery.',
+    kaderfinderDescription:
+      'Kaderfinder brings athletes and clubs together in Austria — sport- and position-specific player profiles, open positions posted by clubs, and direct messaging without middlemen.',
+    vaktijaDescription:
+      'A Chrome extension with prayer times from vaktija.eu — a countdown on the toolbar icon, reminders, and an optional on-page widget whose sky follows the time of day. Backed by a small Laravel proxy.',
   },
   bs: {
     background: 'karijera',
@@ -116,6 +120,10 @@ const messages = {
       'ShiftPlanero je multi-tenant SaaS aplikacija za planiranje smjena, evidenciju radnog vremena i obračun sati, namijenjena firmama koje rade po smjenama (retail, ugostiteljstvo, proizvodnja, usluge).',
     nabavkoDescription:
       'Nabavko je aplikacija za dostavu namirnica i lijekova u BiH — namijenjena dijaspori koja naručuje za porodicu kod kuće, od online kataloga do dostave na kućnu adresu.',
+    kaderfinderDescription:
+      'Kaderfinder spaja sportiste i klubove u Austriji — profili igrača prilagođeni sportu i poziciji, otvorene pozicije koje objavljuju klubovi i direktne poruke bez posrednika.',
+    vaktijaDescription:
+      'Chrome ekstenzija s vaktovima s vaktija.eu — odbrojavanje do sljedećeg namaza na ikoni, podsjetnici i opcionalni widget na stranicama čije nebo prati doba dana. Uz mali Laravel proxy.',
   },
   de: {
     background: 'hintergrund',
@@ -174,6 +182,10 @@ const messages = {
       'ShiftPlanero ist eine Multi-Tenant-SaaS-Anwendung für Schichtplanung, Zeiterfassung und Stundenabrechnung für schichtbasierte Unternehmen wie Einzelhandel, Gastronomie, Produktion und Dienstleistungen.',
     nabavkoDescription:
       'Nabavko ist eine App für die Lieferung von Lebensmitteln und Medikamenten in Bosnien und Herzegowina — für die Diaspora, die für ihre Familie zu Hause bestellt, vom Online-Katalog bis zur Haustür.',
+    kaderfinderDescription:
+      'Kaderfinder bringt Sportlerinnen, Sportler und Vereine in Österreich zusammen — Spielerprofile nach Sportart und Position, offene Positionen der Vereine und direkte Nachrichten ohne Vermittler.',
+    vaktijaDescription:
+      'Eine Chrome-Erweiterung mit Gebetszeiten von vaktija.eu — Countdown am Symbol, Erinnerungen und ein optionales Widget auf Webseiten, dessen Himmel der Tageszeit folgt. Mit einem kleinen Laravel-Proxy.',
   },
 }
 

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaktija – politika privatnosti / Privacy policy</title>
+<meta name="robots" content="index,follow">
+<style>
+  :root { --fg:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#fff; --accent:#059669; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e2e8f0; --muted:#94a3b8; --line:#1e293b; --bg:#0b1120; --card:#111a2e; --accent:#34d399; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 22px 80px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:28px; }
+  h1 { font-size:30px; line-height:1.2; letter-spacing:-.02em; margin:0 0 6px; }
+  h2 { font-size:19px; margin:34px 0 8px; letter-spacing:-.01em; }
+  p, li { color:var(--fg); }
+  .muted { color:var(--muted); font-size:14px; margin:0; }
+  .lang { display:inline-flex; padding:3px; border-radius:10px; background:var(--line); }
+  .lang button { border:0; background:none; font:inherit; font-size:14px; font-weight:600; padding:6px 14px; border-radius:8px; color:var(--muted); cursor:pointer; }
+  .lang button[aria-pressed="true"] { background:var(--card); color:var(--fg); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .summary { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .summary ul { margin:6px 0 0; padding-left:20px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; margin:10px 0; }
+  th, td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  a { color:var(--accent); }
+  [data-lang] { display:none; } [data-lang].on { display:block; }
+  footer { margin-top:48px; font-size:14px; color:var(--muted); border-top:1px solid var(--line); padding-top:18px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 data-lang="bs" class="on">Politika privatnosti – Vaktija</h1>
+      <h1 data-lang="en">Privacy policy – Vaktija</h1>
+      <p class="muted on" data-lang="bs">Ekstenzija za Chrome · posljednja izmjena: 15. decembar 2026.</p>
+      <p class="muted" data-lang="en">Chrome extension · last updated: 15 December 2026</p>
+    </div>
+    <div class="lang" role="group" aria-label="Jezik / Language">
+      <button type="button" data-set="bs" aria-pressed="true">Bosanski</button>
+      <button type="button" data-set="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <!-- ===================== BOSANSKI ===================== -->
+  <section data-lang="bs" class="on">
+    <div class="summary">
+      <strong>Ukratko</strong>
+      <ul>
+        <li>Nema korisničkog naloga, reklama, analitike ni praćenja.</li>
+        <li>Ekstenzija ne čita sadržaj stranica koje posjećuješ.</li>
+        <li>Na naš server šalje se samo odabrani grad, da bismo vratili vaktove za njega.</li>
+        <li>Postavke ostaju u tvom Chromeu.</li>
+      </ul>
+    </div>
+
+    <h2>1. Ko je odgovoran</h2>
+    <p>Abdullah Aldzic, IT-Dienstleistungen<br>Dreihackengasse 26, 8020 Graz, Austrija<br>E-mail: <a href="mailto:info@abudev.app">info@abudev.app</a></p>
+
+    <h2>2. Šta se čuva na tvom računaru</h2>
+    <p>Ekstenzija koristi Chromeovu memoriju za ekstenzije (<code>chrome.storage</code>) za:</p>
+    <table>
+      <tr><th>Podatak</th><th>Gdje</th><th>Svrha</th></tr>
+      <tr><td>Odabrani grad i postavke (podsjetnici, položaj widgeta, stranice na kojima je widget sakriven)</td><td><code>storage.sync</code></td><td>Da postavke ostanu sačuvane. Ako koristiš Chromeovu sinhronizaciju, Google ih prenosi na tvoje druge uređaje; mi ih ne vidimo.</td></tr>
+      <tr><td>Vaktovi za tekuću godinu za odabrani grad</td><td><code>storage.local</code></td><td>Da ekstenzija radi i bez interneta.</td></tr>
+    </table>
+    <p>Ove podatke brišeš tako što ukloniš ekstenziju iz Chromea.</p>
+
+    <h2>3. Šta se šalje na naš server</h2>
+    <p>Ekstenzija preuzima listu gradova i vaktove s adrese <code>api.abudev.app</code>. Pri tome server prima:</p>
+    <ul>
+      <li><strong>ID odabranog grada</strong> – da bismo vratili vaktove za taj grad;</li>
+      <li><strong>tehničke podatke svakog web zahtjeva</strong> – IP adresu, vrijeme zahtjeva i podatke o pregledniku (user-agent). Server ih koristi samo za vrijeme obrade zahtjeva i za ograničenje broja zahtjeva (zaštita od zloupotrebe); ne zapisuju se u logove. Logovi grešaka sadrže samo ID grada i HTTP status i brišu se nakon 14 dana.</li>
+    </ul>
+    <p>Ne vodimo korisničke profile i ne povezujemo zahtjeve s tvojim identitetom. Pravni osnov je naš legitimni interes za siguran i ispravan rad usluge (čl. 6. st. 1. tač. f GDPR-a).</p>
+    <p>Naš server vaktove preuzima od <a href="https://vaktija.eu">vaktija.eu</a>. Tvoja IP adresa i drugi podaci o tebi ne prosljeđuju se vaktija.eu.</p>
+
+    <h2>4. Widget na stranicama</h2>
+    <p>Widget je isključen dok ga sam ne uključiš. Tada Chrome traži dozvolu za pristup stranicama, koja služi isključivo za prikaz malog odbrojavanja na stranici. Ekstenzija ne čita, ne snima i ne šalje sadržaj stranica. Naziv stranice (npr. <em>youtube.com</em>) čita se samo kad klikneš „Sakrij na …“ i tada se čuva u tvojim postavkama, kako je opisano u tački 2. Dozvolu možeš povući u bilo kom trenutku isključivanjem widgeta ili u <code>chrome://extensions</code>.</p>
+
+    <h2>5. Šta ne radimo</h2>
+    <ul>
+      <li>Ne prodajemo i ne dijelimo podatke s trećim stranama.</li>
+      <li>Ne koristimo kolačiće, analitiku, reklame ni alate za praćenje.</li>
+      <li>Ne izvršavamo kod preuzet s interneta; sa servera stižu samo podaci o vaktovima.</li>
+    </ul>
+
+    <h2>6. Obrađivači</h2>
+    <p>Server <code>api.abudev.app</code> radi kod hosting provajdera <strong>Hetzner Online GmbH, Njemačka</strong>, s kojim postoji ugovor o obradi podataka.</p>
+
+    <h2>7. Tvoja prava</h2>
+    <p>Imaš pravo na pristup, ispravku, brisanje i ograničenje obrade, pravo na prigovor te pravo na prenosivost podataka. Za sve upite piši na <a href="mailto:info@abudev.app">info@abudev.app</a>. Imaš i pravo na pritužbu nadzornom organu; u Austriji je to Datenschutzbehörde (<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
+
+    <h2>8. Izmjene</h2>
+    <p>Ako se način obrade podataka promijeni, ažurirat ćemo ovu stranicu i datum na vrhu.</p>
+  </section>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <section data-lang="en">
+    <div class="summary">
+      <strong>In short</strong>
+      <ul>
+        <li>No account, no ads, no analytics, no tracking.</li>
+        <li>The extension does not read the content of the pages you visit.</li>
+        <li>Only your selected city is sent to our server, to return its prayer times.</li>
+        <li>Your settings stay in your Chrome browser.</li>
+      </ul>
+    </div>
+
+    <h2>1. Who is responsible</h2>
+    <p>Abdullah Aldzic, IT-Dienstleistungen<br>Dreihackengasse 26, 8020 Graz, Austria<br>Email: <a href="mailto:info@abudev.app">info@abudev.app</a></p>
+
+    <h2>2. What is stored on your computer</h2>
+    <p>The extension uses Chrome's extension storage (<code>chrome.storage</code>) for:</p>
+    <table>
+      <tr><th>Data</th><th>Where</th><th>Purpose</th></tr>
+      <tr><td>Selected city and settings (reminders, widget position, sites where the widget is hidden)</td><td><code>storage.sync</code></td><td>To keep your settings. If you use Chrome sync, Google transfers them to your other devices; we cannot see them.</td></tr>
+      <tr><td>The current year's prayer times for the selected city</td><td><code>storage.local</code></td><td>So the extension works offline.</td></tr>
+    </table>
+    <p>Removing the extension from Chrome deletes this data.</p>
+
+    <h2>3. What is sent to our server</h2>
+    <p>The extension downloads the list of cities and the prayer times from <code>api.abudev.app</code>. The server receives:</p>
+    <ul>
+      <li><strong>the ID of the selected city</strong>, to return that city's prayer times;</li>
+      <li><strong>technical data of every web request</strong>: IP address, time of the request and browser details (user agent). The server uses them only while handling the request and for rate limiting (abuse protection); they are not written to logs. Error logs contain only the city ID and HTTP status and are deleted after 14 days.</li>
+    </ul>
+    <p>We do not build user profiles or link requests to your identity. The legal basis is our legitimate interest in running the service securely and correctly (Art. 6(1)(f) GDPR).</p>
+    <p>Our server obtains the prayer times from <a href="https://vaktija.eu">vaktija.eu</a>. Your IP address and other data about you are not passed on to vaktija.eu.</p>
+
+    <h2>4. On-page widget</h2>
+    <p>The widget is off until you turn it on. Chrome then asks for site access, which is used only to display a small countdown on pages. The extension does not read, record or transmit page content. A site's hostname (e.g. <em>youtube.com</em>) is read only when you click "Hide on …" and is then kept in your settings as described in section 2. You can withdraw the permission at any time by turning off the widget or in <code>chrome://extensions</code>.</p>
+
+    <h2>5. What we do not do</h2>
+    <ul>
+      <li>We do not sell or share data with third parties.</li>
+      <li>We use no cookies, analytics, ads or tracking tools.</li>
+      <li>We do not run code downloaded from the internet; the server only sends prayer-time data.</li>
+    </ul>
+
+    <h2>6. Processors</h2>
+    <p>The server <code>api.abudev.app</code> is hosted by <strong>Hetzner Online GmbH, Germany</strong> under a data processing agreement.</p>
+
+    <h2>7. Your rights</h2>
+    <p>You have the right to access, rectification, erasure and restriction of processing, the right to object, and the right to data portability. Contact <a href="mailto:info@abudev.app">info@abudev.app</a> for any request. You may also lodge a complaint with a supervisory authority; in Austria this is the Datenschutzbehörde (<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
+
+    <h2>8. Changes</h2>
+    <p>If the way data is processed changes, we will update this page and the date at the top.</p>
+  </section>
+
+  <footer><a href="/vaktija">Vaktija</a> · <a href="https://abudev.app">abudev.app</a> · Data: <a href="https://vaktija.eu">vaktija.eu</a></footer>
+</main>
+<script>
+  const buttons = document.querySelectorAll('[data-set]')
+  function setLang(lang) {
+    document.documentElement.lang = lang
+    document.querySelectorAll('[data-lang]').forEach((el) => el.classList.toggle('on', el.dataset.lang === lang))
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === lang)))
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.set); history.replaceState(null, '', '#' + b.dataset.set) }))
+  const wanted = location.hash.slice(1) || (navigator.language || '').slice(0, 2)
+  setLang(wanted === 'en' ? 'en' : 'bs')
+</script>
+</body>
+</html>

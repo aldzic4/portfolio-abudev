@@ -26,7 +26,7 @@ const { t } = useI18n()
 
 const statDefs = computed(() => [
   { key: 'years', target: 4, suffix: '+', label: t('statsYearsLabel') },
-  { key: 'projects', target: 10, suffix: '+', label: t('statsProjectsLabel') },
+  { key: 'projects', target: 12, suffix: '+', label: t('statsProjectsLabel') },
   { key: 'tech', target: 10, suffix: '+', label: t('statsTechLabel') },
 ])
 

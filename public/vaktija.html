@@ -4,46 +4,237 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vaktija – vremena namaza u Chromeu</title>
-<meta name="description" content="Chrome ekstenzija s vremenima namaza s vaktija.eu: odbrojavanje do sljedećeg namaza, podsjetnici i widget na stranicama.">
+<meta name="description" content="Chrome ekstenzija s vremenima namaza s vaktija.eu: odbrojavanje do sljedećeg namaza na ikoni, podsjetnici i widget na stranicama čije nebo prati doba dana.">
+<link rel="icon" type="image/png" href="/vaktija/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-  :root { --fg:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#fff; --accent:#059669; color-scheme: light dark; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e2e8f0; --muted:#94a3b8; --line:#1e293b; --bg:#0b1120; --card:#111a2e; --accent:#34d399; } }
+  :root {
+    --ink: #121a33;
+    --muted: #5b6478;
+    --line: #e3e6ee;
+    --paper: #ffffff;
+    --mist: #f3f5fa;
+    --dusk: #2b2462;
+    --ember: #d9596a;
+    --sun: #f79a55;
+    --leaf: #059669;
+    color-scheme: light;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  .hero { background: linear-gradient(160deg,#0c1033 0%,#2b2462 45%,#d9596a 85%,#f79a55 100%); color:#fff; padding:72px 22px 96px; text-align:center; }
-  .hero h1 { font-size: clamp(34px,6vw,54px); letter-spacing:-.03em; margin:0 0 12px; }
-  .hero p { max-width:620px; margin:0 auto; opacity:.9; font-size:19px; }
-  .badge { display:inline-block; margin-top:26px; padding:10px 18px; border-radius:999px; background:rgba(255,255,255,.16); font-weight:600; font-size:15px; }
-  main { max-width:960px; margin:-60px auto 0; padding:0 22px 60px; }
-  .shot { width:100%; border-radius:18px; box-shadow:0 30px 60px -20px rgba(15,23,42,.45); display:block; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:40px 0; }
-  .f { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
-  .f b { display:block; margin-bottom:4px; }
-  .f span { color:var(--muted); font-size:15px; }
-  h2 { letter-spacing:-.02em; }
-  a { color:var(--accent); }
-  footer { color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding-top:18px; margin-top:40px; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: 'Lora', Georgia, serif; font-weight: 600; letter-spacing: -0.015em; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+
+  /* ---------- hero: nebo prema dobu dana posjetioca ---------- */
+  .hero { position: relative; min-height: min(88vh, 820px); color: #fff; overflow: hidden; display: flex; align-items: flex-end; }
+  .hero .sky { position: absolute; inset: 0; }
+  .hero .sky svg { width: 100%; height: 100%; display: block; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,6,20,.35) 0%, rgba(4,6,20,0) 35%, rgba(4,6,20,.55) 100%); pointer-events: none; }
+  .hero-in { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 120px 24px 64px; display: grid; grid-template-columns: 1fr 340px; gap: 48px; align-items: end; }
+  .brand { position: absolute; z-index: 2; top: 22px; left: 0; right: 0; max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+  .brand a { text-decoration: none; opacity: .9; }
+  .brand a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  .brand strong { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .hero h1 { font-size: clamp(46px, 8vw, 92px); line-height: .98; margin: 0 0 20px; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+  .hero p.lead { font-size: clamp(18px, 2.2vw, 22px); max-width: 30ch; margin: 0 0 30px; opacity: .92; text-shadow: 0 1px 12px rgba(0,0,0,.3); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .pill-status { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-weight: 600; font-size: 15px; }
+  .pill-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 4px rgba(247,154,85,.25); }
+  .ghost { font-size: 15px; opacity: .85; text-underline-offset: 4px; }
+  .ghost:hover { opacity: 1; }
+  .hero-card { width: 300px; justify-self: end; border-radius: 22px; box-shadow: 0 40px 80px -24px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.12); transform: rotate(1.5deg); }
+  .sky-note { margin: 14px 0 0; font-size: 13px; opacity: .75; }
+
+  /* ---------- sekcije ---------- */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  section.feature { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; padding: 96px 0; border-bottom: 1px solid var(--line); }
+  section.feature.flip > .text { order: 2; }
+  .feature h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; margin: 0 0 16px; }
+  .feature p { color: var(--muted); max-width: 46ch; margin: 0 0 14px; }
+  .stage { background: var(--mist); border-radius: 28px; padding: 40px; display: grid; place-items: center; min-height: 380px; }
+
+  /* lažna traka preglednika s ikonom i badgeom */
+  .toolbar { width: 100%; max-width: 420px; display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: 0 1px 2px rgba(18,26,51,.06), 0 10px 30px -12px rgba(18,26,51,.25); margin-bottom: 18px; }
+  .toolbar .url { flex: 1; height: 30px; border-radius: 999px; background: var(--mist); }
+  .ext { position: relative; width: 30px; height: 30px; }
+  .ext img { width: 30px; height: 30px; border-radius: 7px; }
+  .ext b { position: absolute; right: -10px; bottom: -6px; font: 700 11px/1 ui-sans-serif, system-ui, sans-serif; color: #fff; background: #b45309; padding: 3px 5px; border-radius: 6px; box-shadow: 0 0 0 2px #fff; }
+  .popup-img { width: 300px; border-radius: 18px; box-shadow: 0 30px 60px -24px rgba(18,26,51,.45), 0 0 0 1px var(--line); }
+
+  .page-mock { width: 100%; max-width: 520px; background: #fff; border-radius: 16px; box-shadow: 0 30px 60px -24px rgba(18,26,51,.4), 0 0 0 1px var(--line); overflow: hidden; position: relative; min-height: 400px; }
+  .page-mock .bar { height: 34px; background: #e9ecf3; display: flex; align-items: center; gap: 6px; padding: 0 14px; }
+  .page-mock .bar i { width: 10px; height: 10px; border-radius: 50%; background: #cdd3df; }
+  .page-mock .lines { padding: 28px 28px 0; }
+  .page-mock .lines span { display: block; height: 10px; border-radius: 6px; background: #eef0f5; margin-bottom: 12px; }
+  .page-mock .card-in { position: absolute; right: 18px; bottom: 18px; width: 230px; border-radius: 18px; box-shadow: 0 24px 48px -16px rgba(18,26,51,.55); }
+
+  .pills { display: grid; gap: 14px; width: 100%; max-width: 360px; }
+  .p { position: relative; height: 54px; border-radius: 999px; overflow: hidden; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 0 22px 0 60px; color: #fff; box-shadow: 0 10px 24px -10px rgba(18,26,51,.5), inset 0 0 0 1px rgba(255,255,255,.15); }
+  .p .sk { position: absolute; inset: 0; } .p .sk svg { width: 100%; height: 100%; display: block; }
+  .p::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 30%, rgba(0,0,0,.2)); }
+  .p span, .p b { position: relative; z-index: 1; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+  .p span { font-size: 14px; opacity: .92; } .p b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .p:nth-child(even) { margin-left: 34px; }
+  .p:nth-child(even) { margin-right: -34px; }
+
+  .settings-img { width: 100%; max-width: 320px; border-radius: 18px; box-shadow: 0 30px 60px -24px rgba(18,26,51,.4), 0 0 0 1px var(--line); }
+
+  .privacy { padding: 96px 0; display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; }
+  .privacy h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; margin: 0; }
+  .privacy ul { list-style: none; margin: 0; padding: 0; }
+  .privacy li { padding: 16px 0; border-top: 1px solid var(--line); color: var(--muted); }
+  .privacy li strong { color: var(--ink); display: block; font-weight: 600; }
+  .privacy p { color: var(--muted); }
+
+  footer { background: var(--dusk); color: rgba(255,255,255,.8); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 36px 24px; font-size: 15px; }
+  footer a { color: #fff; text-underline-offset: 4px; }
+
+  @media (max-width: 860px) {
+    .hero-in { grid-template-columns: 1fr; padding: 110px 24px 48px; }
+    .hero-card { display: none; }
+    section.feature, .privacy { grid-template-columns: 1fr; gap: 32px; padding: 64px 0; }
+    section.feature.flip > .text { order: 0; }
+    .stage { padding: 28px 18px; min-height: 0; }
+    .page-mock .card-in { width: 190px; } .page-mock { min-height: 330px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .star { animation: none !important; } }
 </style>
+<style id="sky-css"></style>
 </head>
 <body>
-  <header class="hero">
-    <h1>Vaktija</h1>
-    <p>Chrome ekstenzija s vremenima namaza s vaktija.eu – zvanična vremena Islamske zajednice Bošnjaka, za gradove širom Evrope.</p>
-    <span class="badge">Uskoro u Chrome Web Storeu</span>
-  </header>
-  <main>
-    <img class="shot" src="/vaktija/widget.webp" alt="Widget s odbrojavanjem do namaza na web stranici" width="1280" height="800">
-    <div class="grid">
-      <div class="f"><b>Odbrojavanje na ikoni</b><span>Koliko je još do sljedećeg vakta, npr. 15m ili 1h20.</span></div>
-      <div class="f"><b>Podsjetnici</b><span>Obavijest 5–30 minuta prije namaza i kad nastupi vakat.</span></div>
-      <div class="f"><b>Widget na stranicama</b><span>Opcionalno: mala pilula u uglu ekrana, s nebom koje prati doba dana.</span></div>
-      <div class="f"><b>Bez praćenja</b><span>Bez reklama, analitike i korisničkog naloga. Radi i offline.</span></div>
+
+<header class="hero">
+  <div class="sky" id="hero-sky" aria-hidden="true"></div>
+  <nav class="brand" aria-label="Vaktija">
+    <strong><img src="/vaktija/icon.png" alt="">Vaktija</strong>
+    <a href="https://abudev.app">abudev.app</a>
+  </nav>
+  <div class="hero-in">
+    <div>
+      <h1>Vrijeme do namaza, uvijek na oku.</h1>
+      <p class="lead">Chrome ekstenzija s vaktovima s vaktija.eu: na ikoni, u popupu i, ako želiš, na svakoj stranici.</p>
+      <div class="actions">
+        <span class="pill-status"><i></i>Uskoro u Chrome Web Storeu</span>
+        <a class="ghost" href="/vaktija/privatnost">Politika privatnosti</a>
+      </div>
+      <p class="sky-note" id="sky-note">Nebo iznad prati tvoje doba dana, isto kao u ekstenziji.</p>
     </div>
-    <img class="shot" src="/vaktija/popup.webp" alt="Popup sa svim današnjim vaktovima" width="1280" height="800" loading="lazy">
-    <h2>Privatnost</h2>
-    <p>Ekstenzija ne čita sadržaj stranica koje posjećuješ. Detalji su u <a href="/vaktija/privatnost">politici privatnosti</a>.</p>
-    <p>Pitanja i prijedlozi: <a href="mailto:info@abudev.app">info@abudev.app</a></p>
-    <footer>Vaktija · napravio <a href="https://abudev.app">Abdullah Aldzic (abudev.app)</a> · Podaci: <a href="https://vaktija.eu">vaktija.eu</a> · Ekstenzija nije zvanični proizvod Islamske zajednice.</footer>
-  </main>
+    <img class="hero-card" src="/vaktija/card.webp" alt="Vaktija widget: Graz, odbrojavanje do zore i svi današnji vaktovi" width="602" height="842">
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="feature">
+    <div class="text">
+      <h2>Koliko je još do sljedećeg vakta</h2>
+      <p>Ikona u traci preglednika stalno pokazuje odbrojavanje, npr. 15m ili 1h20. U zadnjih petnaest minuta postane narandžasta.</p>
+      <p>Klik na ikonu otvara sve današnje vaktove, a sljedeći je istaknut.</p>
+    </div>
+    <div class="stage">
+      <div class="toolbar" aria-hidden="true">
+        <div class="url"></div>
+        <div class="ext"><img src="/vaktija/icon.png" alt=""><b>15m</b></div>
+      </div>
+      <img class="popup-img" src="/vaktija/popup.webp" alt="Popup s današnjim vaktovima za Graz" width="680" height="785" loading="lazy">
+    </div>
+  </section>
+
+  <section class="feature flip">
+    <div class="text">
+      <h2>Widget na svakoj stranici</h2>
+      <p>Mala pilula u uglu ekrana koju sam biraš. Klik je otvara u karticu sa svim vaktovima.</p>
+      <p>Možeš je sakriti na pojedinim stranicama ili je prikazivati samo sat, pola sata ili petnaest minuta prije vakta. Uključuješ je samo ako želiš.</p>
+    </div>
+    <div class="stage">
+      <div class="page-mock" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="lines">
+          <span style="width:55%;height:18px;background:#dfe3ec"></span>
+          <span style="width:92%"></span><span style="width:86%"></span><span style="width:90%"></span>
+          <span style="width:60%"></span><span style="width:88%"></span><span style="width:40%"></span>
+        </div>
+        <img class="card-in" src="/vaktija/card.webp" alt="" width="602" height="842" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="text">
+      <h2>Nebo koje prati dan</h2>
+      <p>Pozadina widgeta računa se iz pravih vaktova tvog grada: zora, izlazak sunca, podne, zalazak i noć sa zvijezdama i mjesecom. Sunce putuje po luku kako dan odmiče.</p>
+    </div>
+    <div class="stage"><div class="pills" id="pills" aria-label="Primjeri widgeta u različitim dijelovima dana"></div></div>
+  </section>
+
+  <section class="feature flip">
+    <div class="text">
+      <h2>Podesi po svom</h2>
+      <p>Više od 7.000 gradova širom Evrope, uz pretragu po imenu. Podsjetnik pet do trideset minuta prije namaza i obavijest kad nastupi vakat.</p>
+      <p>Vremena se računaju u vremenskoj zoni odabranog grada, pa su tačna i kad putuješ. Radi i bez interneta.</p>
+    </div>
+    <div class="stage"><img class="settings-img" src="/vaktija/postavke.webp" alt="Postavke: grad, podsjetnici i widget" width="680" height="1480" loading="lazy"></div>
+  </section>
+
+  <section class="privacy">
+    <h2>Bez praćenja</h2>
+    <div>
+      <ul>
+        <li><strong>Bez naloga i reklama</strong>Ništa se ne registruje, nema analitike ni kolačića.</li>
+        <li><strong>Ne čita stranice</strong>Widget samo prikazuje vrijeme; sadržaj stranica koje posjećuješ ostaje tvoj.</li>
+        <li><strong>Šalje se samo grad</strong>Server prima samo odabrani grad, da bi vratio vaktove za njega.</li>
+      </ul>
+      <p>Sve detalje imaš u <a href="/vaktija/privatnost">politici privatnosti</a>. Pitanja i prijedlozi: <a href="mailto:info@abudev.app">info@abudev.app</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Napravio <a href="https://abudev.app">Abdullah Aldzic</a>. Podaci: <a href="https://vaktija.eu">vaktija.eu</a></span>
+    <span>Ekstenzija nije zvanični proizvod Islamske zajednice.</span>
+  </div>
+</footer>
+
+<script type="module">
+  import { skySVG, SKY_CSS } from '/vaktija/sky.js'
+  document.getElementById('sky-css').textContent = SKY_CSS
+
+  // približna faza neba prema lokalnom satu posjetioca
+  const d = new Date()
+  const h = d.getHours() + d.getMinutes() / 60
+  const summer = d.getMonth() >= 3 && d.getMonth() <= 8
+  const rise = summer ? 5.5 : 7.3
+  const set = summer ? 20.2 : 16.5
+  const phase =
+    h < rise - 1.4 ? 'night' :
+    h < rise ? 'dawn' :
+    h < rise + 1 ? 'sunrise' :
+    h < (rise + set) / 2 + 1.5 ? 'day' :
+    h < set - 0.7 ? 'afternoon' :
+    h < set + 0.3 ? 'sunset' :
+    h < set + 1.5 ? 'dusk' : 'night'
+  const sun = Math.min(1.05, Math.max(-0.05, (h - rise) / (set - rise)))
+  const w = Math.max(1200, innerWidth), hh = Math.max(700, innerHeight)
+  document.getElementById('hero-sky').innerHTML = skySVG({ w: 1600, h: 1600 * hh / w, phase, sun, id: 'hero', scenery: true })
+
+  const names = { night: 'noć', dawn: 'zora', sunrise: 'izlazak sunca', day: 'dan', afternoon: 'popodne', sunset: 'zalazak', dusk: 'sumrak' }
+  document.getElementById('sky-note').textContent = `Nebo iznad prati tvoje doba dana (sada: ${names[phase]}), isto kao u ekstenziji.`
+
+  const samples = [
+    ['dawn', -0.05, 'Izlazak sunca za', '38:12'],
+    ['day', 0.45, 'Ikindija za', '2h 05m'],
+    ['sunset', 0.97, 'Akšam za', '06:41'],
+    ['night', 0.5, 'Zora za', '7h 12m'],
+  ]
+  document.getElementById('pills').innerHTML = samples.map(([ph, s, l, t], i) =>
+    `<div class="p"><span class="sk">${skySVG({ w: 320, h: 54, phase: ph, sun: s, id: 'pl' + i, compact: true })}</span><span>${l}</span><b>${t}</b></div>`).join('')
+</script>
 </body>
 </html>

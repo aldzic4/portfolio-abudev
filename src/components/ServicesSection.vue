@@ -9,375 +9,275 @@
         {{ $t('servicesSubtitle') }}
       </p>
 
+      <!-- Sve usluge vidljive odjednom; mreža s linijama umjesto kartica -->
       <div
-        class="mt-10 grid md:grid-cols-[260px_1fr] gap-3 md:gap-8 opacity-0 translate-y-10 transition-all duration-700 ease-out"
-        v-intersect="onIntersect"
+        class="mt-12 mx-2 grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-gray-200 dark:border-gray-800"
       >
-        <!-- Category list -->
-        <div
-          class="flex md:flex-col overflow-x-auto md:overflow-visible gap-2 md:gap-0 pb-2 md:pb-0"
+        <section
+          v-for="(service, index) in servicesData"
+          :key="service.key"
+          v-reveal="(index % 3) * 100"
+          class="group relative flex flex-col p-6 sm:p-8 border-r border-b border-gray-200 dark:border-gray-800 bg-white/0 hover:bg-white dark:hover:bg-gray-800/40 transition-colors duration-300"
         >
-          <button
-            v-for="(service, index) in servicesData"
-            :key="service.title"
-            type="button"
-            @click="activeIndex = index"
-            class="shrink-0 md:shrink flex items-center gap-3 px-4 py-3 md:py-4 text-left border-b-0 md:border-b border-gray-200 dark:border-gray-700 md:last:border-b-0 rounded-xl md:rounded-xl transition-colors duration-200 cursor-pointer"
-            :class="
-              activeIndex === index
-                ? 'bg-white dark:bg-gray-800 shadow-sm'
-                : 'hover:bg-white/60 dark:hover:bg-gray-800/40'
-            "
-          >
-            <span
-              class="flex items-center justify-center w-9 h-9 rounded-lg shrink-0 transition-colors duration-200"
-              :class="
-                activeIndex === index
-                  ? 'bg-green-100 dark:bg-green-900/30'
-                  : 'bg-gray-200 dark:bg-gray-700'
-              "
-            >
-              <component
-                :is="service.icon"
-                class="w-[18px] h-[18px]"
-                :class="
-                  activeIndex === index
-                    ? 'text-green-700 dark:text-green-500'
-                    : 'text-gray-500 dark:text-gray-400'
-                "
-              />
-            </span>
-            <span
-              class="font-medium whitespace-nowrap md:whitespace-normal"
-              :class="
-                activeIndex === index
-                  ? 'text-gray-900 dark:text-white'
-                  : 'text-gray-600 dark:text-gray-300'
-              "
-            >
-              {{ service.title }}
-            </span>
-          </button>
-        </div>
-
-        <!-- Detail panel -->
-        <div
-          class="relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 sm:p-8 overflow-hidden"
-        >
-          <div
-            class="hidden sm:grid absolute top-6 right-6 grid-cols-3 gap-1.5 w-20 opacity-70"
+          <span
+            class="absolute left-0 top-0 h-0.5 w-0 bg-green-700 dark:bg-green-500 transition-[width] duration-500 group-hover:w-full"
             aria-hidden="true"
-          >
-            <span
-              v-for="n in 9"
-              :key="n"
-              class="aspect-square rounded-md"
-              :class="swatchClasses[n - 1]"
-            ></span>
-          </div>
+          ></span>
 
-          <Transition name="fade-swap" mode="out-in">
-            <div :key="activeIndex" class="max-w-xl">
-              <h3
-                class="uniquefont text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3"
-              >
-                {{ activeService.title }}
-              </h3>
-              <p class="text-gray-600 dark:text-gray-300 mb-6">
-                {{ activeService.description }}
-              </p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
-                <div
-                  v-for="item in activeService.checklist"
-                  :key="item"
-                  class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300"
-                >
-                  <span class="w-1.5 h-1.5 rounded-full bg-green-600 shrink-0"></span>
-                  {{ item }}
-                </div>
-              </div>
-            </div>
-          </Transition>
-        </div>
+          <component
+            :is="service.icon"
+            class="w-7 h-7 text-green-700 dark:text-green-500"
+            aria-hidden="true"
+          />
+          <h3 class="uniquefont text-2xl font-bold text-gray-900 dark:text-white mt-5 mb-2">
+            {{ service.title }}
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-0 mb-5">
+            {{ service.description }}
+          </p>
+
+          <ul class="space-y-1.5 text-sm text-gray-700 dark:text-gray-300 mb-6">
+            <li v-for="item in service.checklist" :key="item" class="flex gap-2.5">
+              <CheckIcon class="w-4 h-4 mt-0.5 shrink-0 text-green-700 dark:text-green-500" />
+              {{ item }}
+            </li>
+          </ul>
+
+          <p
+            v-if="service.examples"
+            class="mt-auto mb-0 pt-4 border-t border-dashed border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400"
+          >
+            {{ $t('servicesExample') }}
+            <a
+              href="#projects"
+              class="text-gray-800 dark:text-gray-200 underline decoration-green-600/50 underline-offset-4 hover:decoration-green-600"
+              >{{ service.examples }}</a
+            >
+          </p>
+        </section>
       </div>
+
+      <p v-reveal class="text-center text-gray-600 dark:text-gray-300 mt-10 mb-0">
+        {{ $t('servicesCta') }}
+        <a
+          href="#contact"
+          class="font-medium text-green-700 dark:text-green-500 underline underline-offset-4"
+          >{{ $t('servicesCtaLink') }}</a
+        >
+      </p>
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   PaintBrushIcon,
   CodeBracketSquareIcon,
   CpuChipIcon,
+  DevicePhoneMobileIcon,
+  ServerStackIcon,
   MagnifyingGlassIcon,
+  CheckIcon,
 } from '@heroicons/vue/24/outline'
 
 const { locale } = useI18n()
 
-const swatchClasses = [
-  'bg-green-200 dark:bg-green-900/40',
-  'bg-green-600',
-  'bg-green-100 dark:bg-green-900/20',
-  'bg-emerald-500',
-  'bg-green-700',
-  'bg-emerald-200 dark:bg-emerald-900/40',
-  'bg-green-100 dark:bg-green-900/20',
-  'bg-emerald-500',
-  'bg-green-200 dark:bg-green-900/40',
-]
+// Zajedničko za sve jezike: ikona i primjeri iz projekata
+const meta = {
+  webapps: { icon: CpuChipIcon, examples: 'Kaderfinder, Umzi, Lopty' },
+  websites: { icon: CodeBracketSquareIcon, examples: 'abudev.app, Nabavko' },
+  mobile: { icon: DevicePhoneMobileIcon, examples: null },
+  design: { icon: PaintBrushIcon, examples: 'ShiftPlanero, Nabavko' },
+  hosting: { icon: ServerStackIcon, examples: 'Kaderfinder, Umzi, Vaktija' },
+  seo: { icon: MagnifyingGlassIcon, examples: null },
+}
 
 const servicesLists = {
-  en: [
-    {
+  en: {
+    webapps: {
+      title: 'Web applications',
+      description: 'Custom web apps, admin panels and SaaS products built with Laravel and Vue.js.',
+      checklist: [
+        'Laravel backend and APIs',
+        'Admin panels',
+        'Auth and user roles',
+        'SaaS and multi-tenant setups',
+      ],
+    },
+    websites: {
+      title: 'Websites',
+      description: 'Fast, responsive websites: landing pages, business sites and portfolios.',
+      checklist: ['Landing pages', 'Business websites', 'Multilingual sites', 'CMS integration'],
+    },
+    mobile: {
+      title: 'Mobile apps',
+      description: 'Cross-platform apps for iOS and Android from a single codebase.',
+      checklist: ['Flutter apps', 'Prototypes and MVPs', 'API integration', 'App store release'],
+    },
+    design: {
       title: 'Design',
-      icon: PaintBrushIcon,
-      description:
-        'UI/UX design, wireframes, and visual design that turns ideas into clean, usable interfaces.',
+      description: 'UI/UX design and prototypes that turn ideas into clear, usable interfaces.',
       checklist: [
-        'UI/UX Design',
-        'Wireframing',
-        'Visual Design',
-        'Design Systems',
-        'Prototyping',
-        'User Flows',
-        'Responsive Layouts',
-        'Figma Handoff',
+        'UI/UX design',
+        'Wireframes and prototypes',
+        'Design systems',
+        'Responsive layouts',
       ],
     },
-    {
-      title: 'Website Development',
-      icon: CodeBracketSquareIcon,
+    hosting: {
+      title: 'Hosting and maintenance',
       description:
-        'Fast, responsive websites — landing pages, business sites, and portfolios built to convert.',
+        'Servers, deployments and ongoing care, so your app stays fast, secure and online.',
       checklist: [
-        'Landing Pages',
-        'Responsive Design',
-        'CMS Integration',
-        'Performance Tuning',
-        'SEO Foundations',
-        'Copywriting Support',
-        'Analytics Setup',
-        'Deployment',
+        'Server setup (Hetzner, Docker)',
+        'Automatic deployments',
+        'Updates and backups',
+        'Monitoring and fixes',
       ],
     },
-    {
-      title: 'Advanced Web Applications',
-      icon: CpuChipIcon,
-      description:
-        'Custom web apps, admin panels, and SaaS products built with Laravel and Vue.js.',
+    seo: {
+      title: 'SEO optimization',
+      description: 'Technical SEO and performance tuning to help your site get found.',
       checklist: [
-        'Custom Backend (Laravel)',
-        'Admin Panels',
-        'API Development',
-        'Database Design',
-        'Auth & User Roles',
-        'Third-party Integrations',
-        'SaaS Architecture',
-        'Testing & QA',
-      ],
-    },
-    {
-      title: 'SEO Optimization',
-      icon: MagnifyingGlassIcon,
-      description:
-        'Technical SEO, structured data, and performance tuning to help your site get found.',
-      checklist: [
-        'Technical SEO Audit',
-        'Structured Data',
-        'Sitemap & Robots.txt',
-        'Meta & OG Tags',
+        'Technical SEO audit',
+        'Structured data',
         'Core Web Vitals',
-        'Image Optimization',
-        'Site Speed',
-        'Search Console Setup',
+        'Search Console setup',
       ],
     },
-  ],
-  bs: [
-    {
-      title: 'Dizajn',
-      icon: PaintBrushIcon,
+  },
+  bs: {
+    webapps: {
+      title: 'Web aplikacije',
       description:
-        'UI/UX dizajn, wireframe-ovi i vizuelni dizajn koji ideje pretvara u čiste, upotrebljive interfejse.',
+        'Prilagođene web aplikacije, admin paneli i SaaS proizvodi u Laravelu i Vue.js-u.',
       checklist: [
-        'UI/UX dizajn',
-        'Wireframe',
-        'Vizuelni dizajn',
-        'Design sistemi',
-        'Prototipiranje',
-        'Korisnički tokovi',
-        'Responzivni layout',
-        'Figma predaja',
+        'Laravel backend i API-ji',
+        'Admin paneli',
+        'Prijava i korisničke uloge',
+        'SaaS i multi-tenant sistemi',
       ],
     },
-    {
-      title: 'Izrada web stranica',
-      icon: CodeBracketSquareIcon,
-      description:
-        'Brze, responzivne web stranice — landing stranice, biznis sajtovi i portfoliji rađeni da konvertuju.',
+    websites: {
+      title: 'Web stranice',
+      description: 'Brze, responzivne web stranice: landing stranice, biznis sajtovi i portfoliji.',
       checklist: [
         'Landing stranice',
-        'Responzivan dizajn',
+        'Biznis web stranice',
+        'Višejezične stranice',
         'CMS integracija',
-        'Optimizacija performansi',
-        'SEO osnove',
-        'Podrška za copywriting',
-        'Postavljanje analitike',
-        'Deploy',
       ],
     },
-    {
-      title: 'Izrada naprednih web aplikacija',
-      icon: CpuChipIcon,
-      description:
-        'Prilagođene web aplikacije, admin paneli i SaaS proizvodi rađeni u Laravelu i Vue.js-u.',
+    mobile: {
+      title: 'Mobilne aplikacije',
+      description: 'Aplikacije za iOS i Android iz jednog koda.',
       checklist: [
-        'Prilagođeni backend (Laravel)',
-        'Admin paneli',
-        'Razvoj API-ja',
-        'Dizajn baze podataka',
-        'Autentifikacija i uloge',
-        'Integracije trećih strana',
-        'SaaS arhitektura',
-        'Testiranje i QA',
+        'Flutter aplikacije',
+        'Prototipi i MVP',
+        'Povezivanje s API-jem',
+        'Objava u app storeovima',
       ],
     },
-    {
-      title: 'SEO optimizacija',
-      icon: MagnifyingGlassIcon,
+    design: {
+      title: 'Dizajn',
       description:
-        'Tehnički SEO, strukturirani podaci i optimizacija performansi kako bi te lakše pronašli na pretragama.',
+        'UI/UX dizajn i prototipi koji ideje pretvaraju u jasne, upotrebljive interfejse.',
+      checklist: ['UI/UX dizajn', 'Wireframe i prototipi', 'Design sistemi', 'Responzivni layout'],
+    },
+    hosting: {
+      title: 'Hosting i održavanje',
+      description:
+        'Serveri, deploy i redovno održavanje, da aplikacija ostane brza, sigurna i dostupna.',
+      checklist: [
+        'Postavljanje servera (Hetzner, Docker)',
+        'Automatski deploy',
+        'Ažuriranja i backup',
+        'Nadzor i popravke',
+      ],
+    },
+    seo: {
+      title: 'SEO optimizacija',
+      description: 'Tehnički SEO i optimizacija brzine, da te lakše pronađu na pretragama.',
       checklist: [
         'Tehnički SEO audit',
         'Strukturirani podaci',
-        'Sitemap i Robots.txt',
-        'Meta i OG tagovi',
         'Core Web Vitals',
-        'Optimizacija slika',
-        'Brzina sajta',
         'Search Console podešavanje',
       ],
     },
-  ],
-  de: [
-    {
-      title: 'Design',
-      icon: PaintBrushIcon,
-      description:
-        'UI/UX-Design, Wireframes und visuelles Design, das Ideen in klare, nutzbare Interfaces verwandelt.',
-      checklist: [
-        'UI/UX-Design',
-        'Wireframing',
-        'Visuelles Design',
-        'Design-Systeme',
-        'Prototyping',
-        'User Flows',
-        'Responsive Layouts',
-        'Figma-Übergabe',
-      ],
-    },
-    {
-      title: 'Website-Entwicklung',
-      icon: CodeBracketSquareIcon,
-      description:
-        'Schnelle, responsive Websites — Landingpages, Unternehmenswebsites und Portfolios, die konvertieren.',
-      checklist: [
-        'Landingpages',
-        'Responsives Design',
-        'CMS-Integration',
-        'Performance-Optimierung',
-        'SEO-Grundlagen',
-        'Copywriting-Unterstützung',
-        'Analytics-Setup',
-        'Deployment',
-      ],
-    },
-    {
-      title: 'Erweiterte Webanwendungen',
-      icon: CpuChipIcon,
+  },
+  de: {
+    webapps: {
+      title: 'Webanwendungen',
       description:
         'Individuelle Webanwendungen, Admin-Panels und SaaS-Produkte mit Laravel und Vue.js.',
       checklist: [
-        'Individuelles Backend (Laravel)',
+        'Laravel-Backend und APIs',
         'Admin-Panels',
-        'API-Entwicklung',
-        'Datenbankdesign',
-        'Auth & Benutzerrollen',
-        'Drittanbieter-Integrationen',
-        'SaaS-Architektur',
-        'Testing & QA',
+        'Login und Benutzerrollen',
+        'SaaS und Multi-Tenant',
       ],
     },
-    {
-      title: 'SEO-Optimierung',
-      icon: MagnifyingGlassIcon,
+    websites: {
+      title: 'Websites',
       description:
-        'Technisches SEO, strukturierte Daten und Performance-Optimierung für bessere Auffindbarkeit.',
+        'Schnelle, responsive Websites: Landingpages, Unternehmensseiten und Portfolios.',
+      checklist: [
+        'Landingpages',
+        'Unternehmenswebsites',
+        'Mehrsprachige Seiten',
+        'CMS-Integration',
+      ],
+    },
+    mobile: {
+      title: 'Mobile Apps',
+      description: 'Apps für iOS und Android aus einer gemeinsamen Codebasis.',
+      checklist: [
+        'Flutter-Apps',
+        'Prototypen und MVPs',
+        'API-Anbindung',
+        'Veröffentlichung in App Stores',
+      ],
+    },
+    design: {
+      title: 'Design',
+      description:
+        'UI/UX-Design und Prototypen, die Ideen in klare, nutzbare Oberflächen verwandeln.',
+      checklist: [
+        'UI/UX-Design',
+        'Wireframes und Prototypen',
+        'Design-Systeme',
+        'Responsive Layouts',
+      ],
+    },
+    hosting: {
+      title: 'Hosting und Wartung',
+      description:
+        'Server, Deployments und laufende Betreuung, damit deine App schnell, sicher und online bleibt.',
+      checklist: [
+        'Server-Setup (Hetzner, Docker)',
+        'Automatische Deployments',
+        'Updates und Backups',
+        'Monitoring und Fixes',
+      ],
+    },
+    seo: {
+      title: 'SEO-Optimierung',
+      description: 'Technisches SEO und Performance-Optimierung für bessere Auffindbarkeit.',
       checklist: [
         'Technisches SEO-Audit',
         'Strukturierte Daten',
-        'Sitemap & Robots.txt',
-        'Meta- & OG-Tags',
         'Core Web Vitals',
-        'Bildoptimierung',
-        'Seitengeschwindigkeit',
         'Search-Console-Setup',
       ],
     },
-  ],
-}
-
-const servicesData = computed(() => servicesLists[locale.value])
-const activeIndex = ref(0)
-const activeService = computed(() => servicesData.value[activeIndex.value])
-
-const onIntersect = (el, isIntersecting) => {
-  if (isIntersecting) {
-    el.classList.remove('opacity-0', 'translate-y-10')
-    el.classList.add('opacity-100', 'translate-y-0')
-  }
-}
-</script>
-
-<script>
-export default {
-  directives: {
-    intersect: {
-      mounted(el, binding) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (binding.value) {
-                binding.value(el, entry.isIntersecting)
-              }
-            })
-          },
-          { threshold: 0.2 },
-        )
-        observer.observe(el)
-      },
-    },
   },
 }
+
+const servicesData = computed(() => {
+  const list = servicesLists[locale.value] ?? servicesLists.en
+  return Object.entries(meta).map(([key, m]) => ({ key, ...m, ...list[key] }))
+})
 </script>
-
-<style scoped>
-.fade-swap-enter-active,
-.fade-swap-leave-active {
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-
-.fade-swap-enter-from {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.fade-swap-leave-to {
-  opacity: 0;
-  transform: translateY(-6px);
-}
-</style>

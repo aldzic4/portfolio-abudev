@@ -66,7 +66,7 @@ const messages = {
     kaderfinderDescription:
       'Kaderfinder brings athletes and clubs together in Austria — sport- and position-specific player profiles, open positions posted by clubs, and direct messaging without middlemen.',
     vaktijaDescription:
-      'A Chrome extension with prayer times — a countdown on the toolbar icon, reminders, and an optional on-page widget whose sky follows the time of day. Backed by a small Laravel proxy.',
+      'A Chrome extension with prayer times — a countdown on the toolbar icon, reminders, and an optional on-page widget whose sky follows the time of day. Published on the Chrome Web Store, with a Laravel backend.',
   },
   bs: {
     background: 'karijera',
@@ -133,7 +133,7 @@ const messages = {
     kaderfinderDescription:
       'Kaderfinder spaja sportiste i klubove u Austriji — profili igrača prilagođeni sportu i poziciji, otvorene pozicije koje objavljuju klubovi i direktne poruke bez posrednika.',
     vaktijaDescription:
-      'Chrome ekstenzija s vremenima namaza — odbrojavanje do sljedećeg namaza na ikoni, podsjetnici i opcionalni widget na stranicama čije nebo prati doba dana. Uz mali Laravel proxy.',
+      'Chrome ekstenzija s vremenima namaza — odbrojavanje do sljedećeg namaza na ikoni, podsjetnici i opcionalni widget na stranicama čije nebo prati doba dana. Objavljena na Chrome Web Storeu, uz Laravel backend.',
   },
   de: {
     background: 'hintergrund',
@@ -200,7 +200,7 @@ const messages = {
     kaderfinderDescription:
       'Kaderfinder bringt Sportlerinnen, Sportler und Vereine in Österreich zusammen — Spielerprofile nach Sportart und Position, offene Positionen der Vereine und direkte Nachrichten ohne Vermittler.',
     vaktijaDescription:
-      'Eine Chrome-Erweiterung mit Gebetszeiten — Countdown am Symbol, Erinnerungen und ein optionales Widget auf Webseiten, dessen Himmel der Tageszeit folgt. Mit einem kleinen Laravel-Proxy.',
+      'Eine Chrome-Erweiterung mit Gebetszeiten — Countdown am Symbol, Erinnerungen und ein optionales Widget auf Webseiten, dessen Himmel der Tageszeit folgt. Im Chrome Web Store veröffentlicht, mit Laravel-Backend.',
   },
 }
 

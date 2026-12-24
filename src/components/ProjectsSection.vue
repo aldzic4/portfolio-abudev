@@ -21,14 +21,14 @@
           {{ $t('projectsLiveTitle') }}
         </h3>
 
-        <div class="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-5 grid gap-6 md:grid-cols-2">
           <a
             v-for="(project, index) in liveProjects"
             :key="project.name"
             v-reveal="index * 120"
             :href="project.link"
-            target="_blank"
-            rel="noopener noreferrer"
+            :target="project.internal ? null : '_blank'"
+            :rel="project.internal ? null : 'noopener noreferrer'"
             class="group flex flex-col rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-gray-900"
             :aria-label="`${project.name} – ${$t('viewProject')}`"
           >
@@ -148,7 +148,7 @@ import caarplansLogin from '../assets/images/projects/caarplans-login.webp'
 import shiftplaneroSchedule from '../assets/images/projects/shift-planero-3.webp'
 import nabavkoLanding from '../assets/images/projects/nabavko2.webp'
 import kaderfinderLanding from '../assets/images/projects/kaderfinder-landing.webp'
-import vaktijaWidget from '../assets/images/projects/vaktija-widget.webp'
+import vaktijaChrome from '../assets/images/projects/vaktija-chrome.webp'
 
 const { t } = useI18n()
 
@@ -168,6 +168,14 @@ const statusStyles = {
 const domain = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
 const liveProjects = computed(() => [
+  {
+    name: 'Vaktija',
+    mainImage: vaktijaChrome,
+    description: t('vaktijaDescription'),
+    tech: ['Chrome Extension', 'Vue.js', 'Laravel', 'Docker'],
+    link: 'https://abudev.app/vaktija',
+    internal: true,
+  },
   {
     name: 'Kaderfinder',
     mainImage: kaderfinderLanding,
@@ -192,14 +200,6 @@ const liveProjects = computed(() => [
 ])
 
 const otherProjects = computed(() => [
-  {
-    name: 'Vaktija',
-    status: 'soon',
-    mainImage: vaktijaWidget,
-    mainImagePosition: 'object-top',
-    description: t('vaktijaDescription'),
-    tech: ['Chrome Extension', 'Vue.js', 'Laravel', 'Docker'],
-  },
   {
     name: 'CaarPlans',
     status: 'internal',

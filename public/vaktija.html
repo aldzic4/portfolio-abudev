@@ -44,6 +44,10 @@
   .hero h1 { font-size: clamp(46px, 8vw, 92px); line-height: .98; margin: 0 0 20px; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
   .hero p.lead { font-size: clamp(18px, 2.2vw, 22px); max-width: 30ch; margin: 0 0 30px; opacity: .92; text-shadow: 0 1px 12px rgba(0,0,0,.3); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: #fff; color: #0f172a; font-weight: 700; font-size: 15.5px; text-decoration: none; box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); transition: transform .15s ease, box-shadow .15s ease; }
+  .cta:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgba(0,0,0,.55); }
+  .cta:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+  .cta svg { width: 20px; height: 20px; flex: none; }
   .pill-status { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-weight: 600; font-size: 15px; }
   .pill-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 4px rgba(247,154,85,.25); }
   .ghost { font-size: 15px; opacity: .85; text-underline-offset: 4px; }
@@ -127,7 +131,7 @@
       <h1>Vrijeme do namaza, uvijek na oku.</h1>
       <p class="lead">Chrome ekstenzija s vremenima namaza: na ikoni, u popupu i, ako želiš, na svakoj stranici.</p>
       <div class="actions">
-        <span class="pill-status"><i></i>Uskoro u Chrome Web Storeu</span>
+        <a class="cta" href="https://chromewebstore.google.com/detail/objgaeeecjalolocbjbaoacamnbnedmm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Dodaj u Chrome – besplatno</a>
         <a class="ghost" href="/vaktija/privatnost">Politika privatnosti</a>
       </div>
       <p class="sky-note" id="sky-note">Nebo iznad prati tvoje doba dana, isto kao u ekstenziji.</p>
